@@ -1,59 +1,85 @@
-#ifndef CE_DATA_PROJECT_MAIN_JOBMANAGEMENT_H
-#define CE_DATA_PROJECT_MAIN_JOBMANAGEMENT_H
-#include "customers.h"
+#pragma once
 #include <iostream>
-using namespace std;
 
-struct Job
-{
-    int jobID;
-    int customerID;
-    int serviceID;
-    int pages;
-    double unitPrice;
-    double totalPrice;
+struct PrintJob {
+  int jobId;
+  int customerId;
+  int serviceId;
+  int pages;
+  double pricePerPage;
 };
-inline bool validatePages(int pages)
-{
-    return pages > 0;
-}
-inline bool validateService(int serviceID, int serviceCount)
-{
-    return serviceID >= 1 && serviceID <= serviceCount;
-}
-inline double calculatePrice(int pages, double unitPrice)
-{
-    return pages * unitPrice;
-}
-inline bool validCustomer(Linked_lists &customer, int customerId)
-{
-    return customer.search(customerId) != NULL;
-}
-inline bool submitPrintJob(Linked_lists &customers, int customerID, int serviceID, int pages, int serviceCount, int jobID, double unitPrice)
-{
-    if (!validCustomer(customers, customerID))
-    {
-        cout << "Customer not found; job not added." << endl;
-        return false;
-    }
-    if (!validateService(serviceID, serviceCount))
-    {
-        cout << "Invalid service ID; job not added." << endl;
-        return false;
-    }
-    if (!validatePages(pages))
-    {
-        cout << "Page count must be positive; job not added." << endl;
-        return false;
-    }
-    Job newJob;
-    newJob.jobID = jobID;
-    newJob.customerID = customerID;
-    newJob.serviceID = serviceID;
-    newJob.pages = pages;
-    newJob.unitPrice = unitPrice;
-    newJob.totalPrice = calculatePrice(pages, unitPrice);
-    return true;
-}
 
-#endif
+class JobManagement {
+private:
+  struct Node {
+    PrintJob job;
+    Node* next;
+    Node* prev;
+
+    explicit Node(const PrintJob& j)
+        : job(j), next(nullptr), prev(nullptr) {}
+  };
+
+  Node* head;
+  Node* tail;
+
+public:
+  JobManagement() : head(nullptr), tail(nullptr) {}
+
+  ~JobManagement() {
+    Node* current = head;
+    while (current != nullptr) {
+      Node* nextNode = current->next;
+      delete current;
+      current = nextNode;
+    }
+    head = nullptr;
+    tail = nullptr;
+  }
+
+  void appendCompletedJob(const PrintJob& job) {
+    Node* newNode = new Node(job);
+
+    if (head == nullptr) {
+      head = newNode;
+      tail = newNode;
+      return;
+    }
+
+    newNode->prev = tail;
+    tail->next = newNode;
+    tail = newNode;
+  }
+
+  void displayOldestFirst() const {
+    if (head == nullptr) {
+      std::cout << "No completed jobs.\n";
+      return;
+    }
+
+    Node* current = head;
+    while (current != nullptr) {
+      double total = static_cast<double>(current->job.pages) * current->job.pricePerPage;
+      std::cout << "Job " << current->job.jobId
+                << ", customer " << current->job.customerId
+                << ", total EGP " << total << '\n';
+      current = current->next;
+    }
+  }
+
+  void displayNewestFirst() const {
+    if (tail == nullptr) {
+      std::cout << "No completed jobs.\n";
+      return;
+    }
+
+    Node* current = tail;
+    while (current != nullptr) {
+      double total = static_cast<double>(current->job.pages) * current->job.pricePerPage;
+      std::cout << "Job " << current->job.jobId
+                << ", customer " << current->job.customerId
+                << ", total EGP " << total << '\n';
+      current = current->prev;
+    }
+  }
+};

@@ -1,46 +1,63 @@
+#pragma once
 #include <iostream>
 
 class Awaitingq {
-
 private:
-  int *arr, f, r, size;
+  int* arr;
+  int f, r, size;
 
 public:
   Awaitingq() {
-    size = 20;
+    size = 21; // holds up to 20 elements with one sentinel slot
     arr = new int[size];
     f = r = 0;
   }
-  Awaitingq(int ss) {
-    size = ss + 1;
-    arr = new int[size];
-    f = r = 0;
-  }
-  void enqueue(int n) {
 
+  explicit Awaitingq(int ss) {
+    size = (ss > 0 ? ss : 1) + 1;
+    arr = new int[size];
+    f = r = 0;
+  }
+
+  ~Awaitingq() {
+    delete[] arr;
+  }
+
+  bool is_empty() const {
+    return r == f;
+  }
+
+  bool is_full() const {
+    return ((r + 1) % size) == f;
+  }
+
+  bool enqueue(int n) {
+    if (is_full()) {
+      return false;
+    }
     arr[r] = n;
     r = (r + 1) % size;
+    return true;
   }
+
   int dequeue() {
-    int temp;
-    temp = f;
-    f = (f + 1) % size;
-    return temp;
-  }
-  void display(int f , int r, int *arr){
-    while (f<=r) {
-    std::cout<<arr[f]<<"\t";
-    f++;
+    if (is_empty()) {
+      return -1;
     }
-
-
+    int val = arr[f];
+    f = (f + 1) % size;
+    return val;
   }
-  bool is_empty() { return r == f; }
-  bool is_full() {
-    if ((r + 1 == f)) {
-      return true;
 
-    } else
-      return false;
+  void display() const {
+    if (is_empty()) {
+      std::cout << "No waiting jobs.\n";
+      return;
+    }
+    int idx = f;
+    while (idx != r) {
+      std::cout << "Job ID: " << arr[idx] << "\n";
+      idx = (idx + 1) % size;
+    }
   }
 };

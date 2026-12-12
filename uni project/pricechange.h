@@ -1,54 +1,57 @@
+#pragma once
 #include <iostream>
-using namespace std;
 
-class PriceChange{
+class PriceChange {
 private:
   int MAX_SIZE;
-  int *arr;
+  int* arr;
   int top;
 
 public:
   PriceChange() {
-    top = 0;
+    top = -1;
     MAX_SIZE = 20;
     arr = new int[MAX_SIZE];
   }
+
+  ~PriceChange() {
+    delete[] arr;
+  }
+
   void doublesize() {
-    int *temp;
-    temp = new int[MAX_SIZE * 2];
-    for (int i = 0; i < MAX_SIZE; i++) {
+    int* temp = new int[MAX_SIZE * 2];
+    for (int i = 0; i <= top; i++) {
       temp[i] = arr[i];
     }
-    MAX_SIZE = MAX_SIZE * 2;
-    delete arr;
+    MAX_SIZE *= 2;
+    delete[] arr;
     arr = temp;
   }
 
   void push(int x) {
     if (isFull()) {
       doublesize();
-      return;
     }
     arr[++top] = x;
   }
 
   int pop() {
     if (isEmpty()) {
-      cout << "Stack Underflow\n";
+      std::cout << "Stack Underflow\n";
       return -1;
     }
     return arr[top--];
   }
 
-  int peek() {
+  int peek() const {
     if (isEmpty()) {
-      cout << "Stack is Empty\n";
+      std::cout << "Stack is Empty\n";
       return -1;
     }
     return arr[top];
   }
 
-  bool isEmpty() { return top == 0; }
+  bool isEmpty() const { return top == -1; }
 
-  bool isFull() { return top == MAX_SIZE - 1; }
+  bool isFull() const { return top == MAX_SIZE - 1; }
 };
