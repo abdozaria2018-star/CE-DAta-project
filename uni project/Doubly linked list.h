@@ -95,20 +95,3 @@ public:
     }
 };
 
-int main() {
-    JobHistory history;
-
-    PrintJob job1 = {101, 11, 1, 4, 2};
-    PrintJob job2 = {102, 11, 2, 2, 5};
-
-    history.appendCompletedJob(job1);
-    history.appendCompletedJob(job2);
-
-    cout << "Oldest first:" << endl;
-    history.displayOldestFirst();
-
-    cout << "Newest first:" << endl;
-    history.displayNewestFirst();
-
-    return 0;
-}
