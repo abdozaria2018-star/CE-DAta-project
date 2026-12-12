@@ -4,6 +4,7 @@
 #include "pricechange.h"
 #include <iostream>
 #include <string>
+#include "JobManagement.h"
 struct service {
   string s_name;
   double S_price;
