@@ -1,5 +1,4 @@
-#include <iostream>
-// صبي المعلم معلم
+#include <iostream> 
 class myqueue {
 
 private:int *arr ,f,r,size;
