@@ -1,6 +1,6 @@
 #include <iostream> 
 class myqueue {
-
+// عايزن نخلي الالكواد عباره عن كلاس كل كلاس في فايل لوحدو و المين هوالي ليه صلاحيه الوصول ليهم 
 private:int *arr ,f,r,size;
 public:  myqueue(){
 size = 20;
