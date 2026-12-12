@@ -1,7 +1,7 @@
 #include <iostream>
 
 class myqueue {
-
+// A7lal mesaaa
 private:int *arr ,f,r,size;
 public:  myqueue(){
 size = 20;
