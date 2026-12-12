@@ -83,11 +83,12 @@ public:
       } else
         ptr = ptr->next;
     }
-    Node *temp = new Node;
+  /* Node *temp = new Node;
     *temp = d;
     temp->next = ptr->next;
     ptr->next = temp;
   }
+*/
   bool search_list_by_ID (int Target_ID){
     Node *P=head;
     while (P->next != NULL) {
