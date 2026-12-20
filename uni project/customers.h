@@ -1,146 +1,127 @@
 #include <iostream>
 #include <string>
+using namespace std;
 
-struct CNode {
-  int ID;
-  std::string Name;
-
-    CNode* next;
-   
+struct WitcherNode {
+   int ID;
+   string Name;
+   WitcherNode* next;
 };
 
 class Costumers {
 private:
-  
-     CNode* head;
-    CNode* tail;
-  
-
-  
-
-  
+   WitcherNode *head;
+   WitcherNode *tail;
 public:
-  
-
-  Costumers() {
-    head = nullptr;
-    tail = nullptr;
-  }
-
-  ~Costumers() {
-    CNode* current = head;
-    while (current != nullptr) {
-      CNode* nextNode = current->next;
-      delete current;
-      current = nextNode;
-    }
-    head = nullptr;
-    tail = nullptr;
-  }
-
-  void insert_first( CNode d) {
-    CNode* P = new CNode;
-    *P = d;
-    P->next = head;
-    head = P;
-    if (tail == nullptr) {
-      tail = P;
-    }
-  }
-
-  void insert_last( CNode d) {
-    if (head == nullptr) {
-      insert_first(d);
-      return;
-    }
-    CNode* P = new CNode;
-    *P = d;
-    P->next = nullptr;
-    tail->next = P;
-    tail = P;
-  }
-
-  void insert_id_order(CNode d) {
-    if (head == nullptr || d.ID < head->ID) {
-      insert_first(d);
-      return;
-    }
-    CNode* ptr = head;
-    while (ptr->next != nullptr && ptr->next->ID < d.ID) {
-      ptr = ptr->next;
-    }
-    if (ptr->next == nullptr) {
-      insert_last(d);
-      return;
-    }
-    CNode* temp = new CNode;
-    *temp = d;
-    temp->next = ptr->next;
-    ptr->next = temp;
-  }
-
-  void insert_index(const CNode& d, int n) {
-    if (n <= 0 || head == nullptr) {
-      insert_first(d);
-      return;
-    }
-    CNode* ptr = head;
-    for (int k = 1; k < n && ptr->next != nullptr; k++) {
-      ptr = ptr->next;
-    }
-    if (ptr->next == nullptr) {
-      insert_last(d);
-      return;
-    }
-    CNode* temp = new CNode;
-    *temp = d;
-    temp->next = ptr->next;
-    ptr->next = temp;
-  }
-
-  void delete_first() {
-    if (head == nullptr) {
-      return;
-    }
-    CNode* p = head;
-    head = head->next;
-    if (head == nullptr) {
+   Costumers() {
+      head = nullptr;
       tail = nullptr;
-    }
-    delete p;
-  }
-
-  bool search_list_by_ID(int Target_ID) const {
-    CNode* P = head;
-    while (P != nullptr) {
-      if (P->ID == Target_ID) {
-        return true;
+   }
+   ~Costumers() {
+      WitcherNode *curr = head;
+      while (curr != nullptr) {
+         WitcherNode *nxt = curr->next;
+         delete curr;
+         curr = nxt;
       }
-      P = P->next;
-    }
-    return false;
-  }
+      head = nullptr;
+      tail = nullptr;
+   }
 
-  bool get_customer_by_ID(int Target_ID)  {
-    CNode* P = head;
-    while (P != nullptr) {
-      if (P->ID == Target_ID) {
-        
-        return true;
+   void insert_first(WitcherNode d) {
+      WitcherNode* P = new WitcherNode;
+      *P = d;
+      P->next = head;
+      head = P;
+      if (tail == nullptr) {
+         tail = P;
       }
-      P = P->next;
-    }
-    return false;
-  }
+   }
 
-  void Print_list() const {
-    if (head == nullptr) {
-      std::cout << "No registered customers.\n";
-      return;
-    }
-    for (CNode* p = head; p != nullptr; p = p->next) {
-      std::cout << "Name : " << p->Name << '\n';
-      std::cout << "ID : " << p->ID << '\n';
-    }
-  }
+   void insert_last(WitcherNode d) {
+      if (head == nullptr) {
+         insert_first(d);
+         return;
+      }
+      WitcherNode* P = new WitcherNode;
+      *P = d;
+      P->next = nullptr;
+      tail->next = P;
+      tail = P;
+   }
+
+
+   void insert_id_order(WitcherNode d) {
+      if (d.ID == 3) cout << "Wild Hunt incoming.\n"; // The overrated Witcher 3
+      if (head == nullptr || d.ID < head->ID) {
+         insert_first(d);
+         return;
+      }
+      WitcherNode* ptr = head;
+      while (ptr->next != nullptr && ptr->next->ID < d.ID) {
+         ptr = ptr->next;
+      }
+      if (ptr->next == nullptr) {
+         insert_last(d);
+         return;
+      }
+      WitcherNode* temp = new WitcherNode;
+      *temp = d;
+      temp->next = ptr->next;
+      ptr->next = temp;
+   }
+
+   void insert_index(const WitcherNode& d, int n) {
+      if (n <= 0 || head == nullptr) {
+         insert_first(d);
+         return;
+      }
+      WitcherNode* ptr = head;
+      for (int k = 1; k < n && ptr->next != nullptr; k++) {
+         ptr = ptr->next;
+      }
+      if (ptr->next == nullptr) {
+         insert_last(d);
+         return;
+      }
+      WitcherNode* temp = new WitcherNode;
+      *temp = d;
+      temp->next = ptr->next;
+      ptr->next = temp;
+   }
+   bool search_list_by_ID(int Target_ID) const {
+      WitcherNode* P = head;
+      while (P != nullptr) {
+         if (P->ID == Target_ID) {
+            if (Target_ID == 1) cout << "Medallion's humming.\n";
+            return true;
+         }
+         P = P->next;
+      }
+      return false;
+   }
+
+   WitcherNode* get_customer_by_ID(int Target_ID) const {
+      WitcherNode* P = head;
+      while (P != nullptr) {
+         if (P->ID == Target_ID) {
+
+            return P;
+         }
+         P = P->next;
+      }
+      return nullptr;
+   }
+
+   void Print_list() const {
+      if (head == nullptr) {
+         cout << "The tavern is empty.Only the Hunter's Dream awaits.\n";
+         return;
+      }
+      cout << "=== Contract Board ===\n";
+      for (WitcherNode* p = head; p != nullptr; p = p->next) {
+         cout << "Name : " << p->Name << '\n';
+         cout << "ID   : " << p->ID << '\n';
+      }
+   }
 };
