@@ -52,7 +52,7 @@ public:
 
 
    void insert_id_order(WitcherNode d) {
-      if (d.ID == 3) cout << "Wild Hunt incoming.\n"; // The overrated Witcher 3
+      if (d.ID == 3) cout << "Wild Hunt incoming.\n"; 
       if (head == nullptr || d.ID < head->ID) {
          insert_first(d);
          return;
