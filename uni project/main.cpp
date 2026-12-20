@@ -1,4 +1,3 @@
-
 #include "Awaitingq.h"
 #include "customers.h"
 
@@ -46,7 +45,7 @@ int main() {
       cout << "OK,Goodbye...\n";
       break;
     case 1: {
-      CNode d;
+      WitcherNode d;
       cout << "Enter customer ID: ";
       cin >> d.ID;
       if (Costumers.search_list_by_ID(d.ID)) {
