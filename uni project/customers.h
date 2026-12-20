@@ -17,17 +17,7 @@ public:
       head = nullptr;
       tail = nullptr;
    }
-   ~Costumers() {
-      WitcherNode *curr = head;
-      while (curr != nullptr) {
-         WitcherNode *nxt = curr->next;
-         delete curr;
-         curr = nxt;
-      }
-      head = nullptr;
-      tail = nullptr;
-   }
-
+   
    void insert_first(WitcherNode d) {
       WitcherNode* P = new WitcherNode;
       *P = d;
@@ -52,7 +42,7 @@ public:
 
 
    void insert_id_order(WitcherNode d) {
-      if (d.ID == 3) cout << "Wild Hunt incoming.\n"; 
+      if (d.ID == 3) cout << "Wild Hunt incoming.\n"; // The overrated Witcher 3
       if (head == nullptr || d.ID < head->ID) {
          insert_first(d);
          return;
