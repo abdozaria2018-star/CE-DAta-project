@@ -114,4 +114,7 @@ public:
          cout << "ID   : " << p->ID << '\n';
       }
    }
+ std::string get_name(CSNode d){
+   return d.Name;
+  }
 };
