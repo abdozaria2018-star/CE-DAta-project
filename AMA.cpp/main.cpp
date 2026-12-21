@@ -61,9 +61,10 @@ int main() {
         int id;
         cout << "Enter customer ID: ";
         cin >> id;
-        if (Costumers.get_customer_by_ID(id))
+       if (Costumers.get_customer_by_ID(id))
           {cout << "Customer found.\n";
         cout << "Customer Name : "<<Costumers.get_name(d)<<endl;}
+     
         else
           cout << "Customer not found.\n";
         break;
