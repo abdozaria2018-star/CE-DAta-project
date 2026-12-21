@@ -4,7 +4,7 @@ using namespace std;
 
 struct CSNode {
    int ID;
-   string Name#include <iostream>
+   string Name;
 #include <string>
 using namespace std;
 
