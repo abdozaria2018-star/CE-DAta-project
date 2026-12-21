@@ -1,4 +1,3 @@
-// main.cpp
 #include "Awaitingq.h"
 #include "customers.h"
 #include "pricechange.h"
@@ -17,6 +16,7 @@ int main() {
   Awaitingq queue;
   PriceChange history;
   JobManagement jobs;
+  CNode d;
   int nextJobId = 1;
   service services[3] = {
       {"Black-and-white ", 2}, {"Colour ", 5}, {"Photo Printing", 10}};
@@ -41,7 +41,7 @@ int main() {
         cout << "OK,Goodbye...\n";
         break;
       case 1: {
-        CSNode d;
+        
         cout << "Enter customer ID: ";
         cin >> d.ID;
         if (Costumers.search_list_by_ID(d.ID)) {
@@ -57,11 +57,13 @@ int main() {
         break;
       }
       case 2: {
+        
         int id;
         cout << "Enter customer ID: ";
         cin >> id;
         if (Costumers.get_customer_by_ID(id))
-          cout << "Customer found.\n";
+          {cout << "Customer found.\n";
+        cout << "Customer Name : "<<Costumers.get_name(d)<<endl;}
         else
           cout << "Customer not found.\n";
         break;
@@ -133,6 +135,10 @@ int main() {
       case 10: {
         int s;
         double p;
+        cout << "\nService\tPrice\n";
+        for (int i = 0; i < 3; i++) {
+          cout << i<<"-"<<services[i].s_name << "\t" << services[i].S_price << " EGP" << endl;
+        }
         cout << "Choose service (1-3): ";
         cin >> s;
         if (s < 1 || s > 3) {
