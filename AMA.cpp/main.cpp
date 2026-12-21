@@ -1,11 +1,9 @@
-#include "Awaitingq.h"
-#include "customers.h"
+#include "waiting_Q.h"
+#include "cutomers.h"
 #include "pricechange.h"
-#include "JobManagement.h"
 #include <iostream>
 #include <string>
 using namespace std;
-
 struct service {
   string s_name;
   double S_price;
@@ -13,7 +11,7 @@ struct service {
 
 int main() {
   Costumers Costumers;
-  Awaitingq queue;
+  waiting_Q queue;
   PriceChange history;
   JobManagement jobs;
   CSNode d;
@@ -61,10 +59,9 @@ int main() {
         int id;
         cout << "Enter customer ID: ";
         cin >> id;
-       if (Costumers.get_customer_by_ID(id))
+        if (Costumers.get_customer_by_ID(id))
           {cout << "Customer found.\n";
         cout << "Customer Name : "<<Costumers.get_name(d)<<endl;}
-     
         else
           cout << "Customer not found.\n";
         break;
@@ -87,6 +84,10 @@ int main() {
         if (!Costumers.search_list_by_ID(j.customerId)) {
           cout << "Customer not found. Register first.\n";
           break;
+        }
+        cout << "\nService\tPrice\n";
+        for (int i = 0; i < 3; i++) {
+          cout <<i+1<<"-"<< services[i].s_name << "\t" << services[i].S_price << " EGP" << endl;
         }
         cout << "Choose service (1-3): ";
         cin >> s;
@@ -115,6 +116,7 @@ int main() {
       }
       case 6:
         queue.display();
+
         break;
       case 7: {
         if (queue.is_empty()) {
