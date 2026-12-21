@@ -1,6 +1,7 @@
 #include "Awaitingq.h"
 #include "customers.h"
 #include "pricechange.h"
+#include "JobManagement.h"
 #include <iostream>
 #include <string>
 using namespace std;
@@ -15,7 +16,7 @@ int main() {
   Awaitingq queue;
   PriceChange history;
   JobManagement jobs;
-  CNode d;
+  CSNode d;
   int nextJobId = 1;
   service services[3] = {
       {"Black-and-white ", 2}, {"Colour ", 5}, {"Photo Printing", 10}};
