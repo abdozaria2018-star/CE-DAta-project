@@ -1,5 +1,5 @@
 #include <iostream>
-#include "DoubleLinkedList.h"
+#include "JobManagement.h"
 using namespace std;
 class waiting_Q {
     private:
