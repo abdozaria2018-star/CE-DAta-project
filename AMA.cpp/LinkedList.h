@@ -2,7 +2,7 @@
 using namespace std;
 #include <string>
 
-struct WitcherNode {
+struct CSNode {
    int ID;
    string Name#include <iostream>
 #include <string>
